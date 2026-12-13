@@ -112,7 +112,8 @@ p { max-width: 54ch; text-wrap: pretty; }
 }
 
 /* ---------- giant wordmark ---------- */
-.mark-svg { width: 100%; height: auto; overflow: visible; }
+/* decorative: its text box reaches well above the letters and must not catch clicks */
+.mark-svg { width: 100%; height: auto; overflow: visible; pointer-events: none; }
 .mark-svg text { font-family: var(--giant); fill: currentColor; }
 .mark-svg.tall { display: none; }
 @media (max-aspect-ratio: 3/4) {
@@ -165,13 +166,15 @@ p { max-width: 54ch; text-wrap: pretty; }
 .status { font-weight: 600; margin-top: 1.2rem; min-height: 3.2em; }
 
 /* ---------- stacked project panels ---------- */
-.panel { position: sticky; top: 0; min-height: min(100svh, 46rem); display: grid; align-content: space-between; gap: 2rem; padding: clamp(1.6rem, 4vw, 3.5rem) var(--gutter); border-radius: 2rem 2rem 0 0; box-shadow: 0 -1.5rem 3rem -2rem #0009; }
+.panel { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: space-between; gap: 2rem; padding: clamp(1.6rem, 4vw, 3.5rem) var(--gutter); border-radius: 2rem 2rem 0 0; box-shadow: 0 -1.5rem 3rem -2rem #0009; }
 .panel .cols { display: grid; gap: 2rem 4rem; align-items: end; }
 .panel .serif { font-size: clamp(1.7rem, 3.2vw, 3.1rem); max-width: 18ch; }
 @media (min-width: 60rem) { .panel .cols { grid-template-columns: 1fr 1.1fr; } }
 /* short screens cannot hold a pinned panel */
 @media (max-height: 40rem), (max-width: 60rem) { .panel { position: relative; min-height: 0; } }
 .stackwrap > .panel + .panel { margin-top: -1.5rem; }
+/* each pinned panel holds for a moment before the next one slides over it */
+@media (min-height: 40.01rem) and (min-width: 60.01rem) { .stackwrap > .panel:not(:last-child) { margin-bottom: 35svh; } }
 
 /* ---------- diagrams ---------- */
 .dia { width: 100%; max-width: 40rem; justify-self: end; font-weight: 600; font-size: clamp(0.85rem, 1.3vw, 1rem); margin: 0; }
