@@ -1,0 +1,22 @@
+---
+import Base from "../../layouts/Base.astro";
+import Talk from "../../components/Talk.astro";
+import { projects } from "../../data/projects";
+---
+<Base title="Work" description="Projects by Aditya Patil: an operating system, a language model, an image model, a publishing network and some apps.">
+  <header class="page-head">
+    <h1 class="giant"><span class="perched">The work<img class="perch" src="/images/crow-stage.png" alt="" width="37" height="46" /></span></h1>
+    <p class="serif">Big ones first. Every one links to its code.</p>
+  </header>
+  <ul class="rows">
+    {projects.map((p) => (
+      <li class={p.field}>
+        <a href={`/work/${p.slug}/`} style="padding-inline:var(--gutter)">
+          <span class="big">{p.name}</span>
+          <span><strong>{p.kind}.</strong> {p.line}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <Talk />
+</Base>

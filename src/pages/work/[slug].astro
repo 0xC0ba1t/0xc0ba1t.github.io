@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import Name from "../../components/Name.astro";
+import Arrow from "../../components/Arrow.astro";
+import Pill from "../../components/Pill.astro";
+import Diagram from "../../components/Diagram.astro";
+import LogDemo from "../../components/LogDemo.astro";
+import Life from "../../components/Life.astro";
+import { projects, type Project } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, next: projects[(i + 1) % projects.length]! },
+  }));
+}
+const { p, next } = Astro.props as { p: Project; next: Project };
+---
+<Base title={p.name} description={p.line}>
+  <header class:list={["page-head", p.field]}>
+    <Name as="h1" name={p.name} max="12.5rem" perch />
+    <p class="serif">{p.line}</p>
+  </header>
+  <section class="night pad split">
+    <div>
+      {p.body.map((t) => <p class="lede" style="margin-bottom:1rem">{t}</p>)}
+      <ul class="chips" style="margin-top:1.5rem">{p.stack.map((s) => <li>{s}</li>)}</ul>
+      <div class="acts">
+        {p.links.map((l, i) => (i === 0 ? <Pill href={l.href}>{l.label}</Pill> : <a class="textlink" href={l.href}>{l.label}</a>))}
+      </div>
+    </div>
+    <Diagram slug={p.slug} />
+  </section>
+  {p.slug === "sigil" && (
+    <section class="blush pad split">
+      <div>
+        <h2 class="head">Try changing <em>the past.</em></h2>
+        <p class="lede" style="margin-top:1.4rem">A cut-down version: hashes only, no signatures. Edit any post.</p>
+      </div>
+      <div><LogDemo /></div>
+    </section>
+  )}
+  {p.slug === "conway" && (
+    <section class="sea pad">
+      <Life />
+    </section>
+  )}
+  <a class:list={[next.field, "pad", "next"]} href={`/work/${next.slug}/`} aria-label={`Next project: ${next.name}`}>
+    <Name name={next.name} max="8rem" />
+    <Arrow />
+  </a>
+</Base>

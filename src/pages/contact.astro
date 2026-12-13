@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import Stage from "../components/Stage.astro";
+import Pill from "../components/Pill.astro";
+import { site } from "../data/site";
+const links = [
+  ["GitHub", site.github, "@0xC0ba1t"],
+  ["LinkedIn", site.linkedin, "adityapatil-c0ba1t"],
+  ["PGP key", site.gpg, "0x556C1CB50E950364"],
+  ["Study notes", site.notes, "studies.c0ba1t.is-a.dev"],
+] as const;
+---
+<Base title="Contact" description="How to reach Aditya Patil.">
+  <Stage word="HELLO">
+    <div class="hero-foot">
+      <h1 class="head">Get in touch</h1>
+      <div>
+        <p class="lede">Projects, internships, a question about something I made: all welcome.</p>
+        <div class="acts"><Pill href={`mailto:${site.email}`}>Email me</Pill></div>
+      </div>
+    </div>
+    <div class="rule"><span style="overflow-wrap:anywhere">{site.email}</span></div>
+  </Stage>
+  <section class="cream pad">
+    <ul class="rows">
+      {links.map(([name, href, handle]) => (
+        <li><a href={href}><h2>{name}</h2><span style="overflow-wrap:anywhere">{handle}</span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

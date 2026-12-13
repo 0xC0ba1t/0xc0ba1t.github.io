@@ -1,38 +1,26 @@
 {
-  "name": "c0ba1t-portfolio",
-  "version": "1.0.0",
+  "name": "c0ba1t-site",
+  "version": "3.0.0",
   "private": true,
-  "description": "Terminal-inspired AI/ML developer portfolio (Next.js static export for GitHub Pages)",
+  "type": "module",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=20"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "preview": "npx --yes serve@latest out",
-    "typecheck": "tsc --noEmit",
-    "assets": "node scripts/generate-assets.mjs"
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.2.0",
-    "@fontsource-variable/jetbrains-mono": "^5.2.0",
-    "@fontsource/instrument-serif": "^5.2.0",
-    "@tabler/icons-react": "^3.50.0",
-    "clsx": "^2.1.1",
-    "lucide-react": ">=0.469.0",
-    "motion": "^12.23.0",
-    "next": "^16.4.6",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwind-merge": "^3.3.0"
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/bodoni-moda": "^5.3.1",
+    "@fontsource/doto": "^5.3.1",
+    "astro": "^7.5.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.0",
-    "@types/node": "22.20.5",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "sharp": "^0.34.0",
-    "tailwindcss": "^4.1.0",
-    "typescript": "5.9.3"
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "typescript": "^6.0.3"
   }
 }

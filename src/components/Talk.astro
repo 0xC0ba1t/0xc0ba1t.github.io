@@ -1,0 +1,13 @@
+---
+import Pill from "./Pill.astro";
+import { site } from "../data/site";
+---
+<section class="talk cream pad">
+  <h2 class="head">Building something? <em>Tell me about it.</em></h2>
+  <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+  <div class="acts">
+    <Pill href={`mailto:${site.email}`}>Email me</Pill>
+    <a class="textlink" href={site.github}>GitHub</a>
+    <a class="textlink" href={site.linkedin}>LinkedIn</a>
+  </div>
+</section>

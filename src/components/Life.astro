@@ -1,0 +1,56 @@
+<canvas class="life" width="48" height="32" aria-label="Game of Life. Draw cells with your pointer, then press play."></canvas>
+<div class="acts">
+  <button type="button" class="pill" id="life-play"><span>Play</span><i><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5 13.5 8 4 13.5z"/></svg></i></button>
+  <button type="button" class="textlink plain" data-life="random">Random</button>
+  <button type="button" class="textlink plain" data-life="clear">Clear</button>
+</div>
+<script>
+  const cv = document.querySelector<HTMLCanvasElement>(".life");
+  if (cv) {
+    const g = cv.getContext("2d")!;
+    const W = cv.width, H = cv.height;
+    let grid = new Uint8Array(W * H), playing = false, visible = true, timer = 0;
+    const draw = () => {
+      g.clearRect(0, 0, W, H);
+      g.fillStyle = "#f2b544";
+      for (let i = 0; i < grid.length; i++) if (grid[i]) g.fillRect(i % W, (i / W) | 0, 1, 1);
+    };
+    const step = () => {
+      const next = new Uint8Array(W * H);
+      for (let y = 0; y < H; y++)
+        for (let x = 0; x < W; x++) {
+          let n = 0;
+          for (let j = -1; j <= 1; j++)
+            for (let i = -1; i <= 1; i++)
+              if (i || j) n += grid[((y + j + H) % H) * W + ((x + i + W) % W)]!;
+          next[y * W + x] = n === 3 || (n === 2 && grid[y * W + x]) ? 1 : 0;
+        }
+      grid = next;
+      draw();
+    };
+    const run = () => {
+      clearInterval(timer);
+      if (playing && visible && !document.hidden) timer = window.setInterval(step, 120);
+    };
+    const play = document.getElementById("life-play")!;
+    play.addEventListener("click", () => {
+      playing = !playing;
+      play.querySelector("span")!.textContent = playing ? "Pause" : "Play";
+      run();
+    });
+    const seed = () => { grid = grid.map(() => (Math.random() < 0.25 ? 1 : 0)); draw(); };
+    document.querySelector('[data-life="random"]')!.addEventListener("click", seed);
+    document.querySelector('[data-life="clear"]')!.addEventListener("click", () => { grid.fill(0); draw(); });
+    const paint = (e: PointerEvent) => {
+      const r = cv.getBoundingClientRect();
+      const x = Math.floor(((e.clientX - r.left) / r.width) * W);
+      const y = Math.floor(((e.clientY - r.top) / r.height) * H);
+      if (x >= 0 && y >= 0 && x < W && y < H) { grid[y * W + x] = 1; draw(); }
+    };
+    cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); paint(e); });
+    cv.addEventListener("pointermove", (e) => { if (e.buttons) paint(e); });
+    new IntersectionObserver(([e]) => { visible = !!e?.isIntersecting; run(); }).observe(cv);
+    document.addEventListener("visibilitychange", run);
+    seed();
+  }
+</script>

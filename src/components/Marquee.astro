@@ -1,0 +1,49 @@
+---
+const rows = [
+  ["Operating systems", "Language models", "Image models", "Networks", "Robots"],
+  ["Rust", "Python", "PyTorch", "Go", "TypeScript"],
+];
+---
+<section class="band night" aria-label="What I work on and with">
+  {rows.map((row, i) => (
+    <div class:list={["track", { back: i === 1 }]}>
+      {[0, 1].map((copy) => (
+        <span aria-hidden={copy ? "true" : undefined}>
+          {row.map((w) => (
+            <>
+              <b>{w}</b>
+              <svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M4 0h2v4h4v2H6v4H4V6H0V4h4z"/></svg>
+            </>
+          ))}
+        </span>
+      ))}
+    </div>
+  ))}
+  <p class="speed dots" hidden aria-hidden="true" style="max-width:none"><span>0000</span><small>px/s scroll</small></p>
+</section>
+<script>
+  const band = document.querySelector<HTMLElement>(".band");
+  if (band && document.documentElement.dataset.tier === "2") {
+    const out = band.querySelector(".speed span")!;
+    band.querySelector<HTMLElement>(".speed")!.hidden = false;
+    let last = scrollY, at = performance.now(), raf = 0, v = 0, on = false;
+    const tick = (now: number) => {
+      const dt = now - at;
+      if (dt > 60) {
+        const next = (Math.abs(scrollY - last) / dt) * 1000;
+        v += (next - v) * 0.5;
+        last = scrollY;
+        at = now;
+        out.textContent = String(Math.min(9999, Math.round(v))).padStart(4, "0");
+        for (const a of band.getAnimations({ subtree: true })) a.playbackRate = 1 + Math.min(v / 250, 7);
+      }
+      raf = on && v > 1 ? requestAnimationFrame(tick) : 0;
+    };
+    new IntersectionObserver(([e]) => { on = !!e?.isIntersecting; }).observe(band);
+    addEventListener("scroll", () => {
+      if (!on || raf) return;
+      last = scrollY; at = performance.now(); v = 2;
+      raf = requestAnimationFrame(tick);
+    }, { passive: true });
+  }
+</script>

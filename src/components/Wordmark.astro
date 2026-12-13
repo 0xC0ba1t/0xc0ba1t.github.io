@@ -1,0 +1,16 @@
+---
+interface Props { text?: "C0BA1T" | "HELLO" | "404" }
+const { text = "C0BA1T" } = Astro.props;
+const ink = { C0BA1T: [8, 835], HELLO: [14, 704], "404": [4, 383] } as const;
+const [left, right] = ink[text];
+const stack = text === "C0BA1T";
+---
+<svg class:list={["mark-svg", { wide: stack }]} viewBox={`${left} 6 ${right - left} 144`} aria-hidden="true" focusable="false">
+  <text x="0" y="146" font-size="200" letter-spacing="-7">{text}</text>
+</svg>
+{stack && (
+  <svg class="mark-svg tall" viewBox="0 6 424 304" aria-hidden="true" focusable="false">
+    <text x="-8" y="146" font-size="200" letter-spacing="-7">C0B</text>
+    <text x="-1" y="306" font-size="200" letter-spacing="-7">A1T</text>
+  </svg>
+)}

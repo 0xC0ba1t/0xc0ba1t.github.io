@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import Talk from "../components/Talk.astro";
+import { internships, roles, events } from "../data/cv";
+---
+<Base title="Experience" description="Internships, leadership, volunteering and competitions.">
+  <header class="page-head">
+    <h1 class="giant"><span class="perched">Been around<img class="perch" src="/images/crow-stage.png" alt="" width="37" height="46" /></span></h1>
+    <p class="serif">Internships, robots, and helping out where I can.</p>
+  </header>
+  <section class="cream pad">
+    <h2 class="head" style="margin-bottom:2rem">Internships</h2>
+    <ul class="rows">
+      {internships.map((w) => (
+        <li><div class="row">
+          <div><span class="when dots">{w.when}</span><h3>{w.role} at {w.where}</h3></div>
+          <p>{w.text}</p>
+        </div></li>
+      ))}
+    </ul>
+  </section>
+  <section class="sea pad">
+    <h2 class="head" style="margin-bottom:2rem">Leading and volunteering</h2>
+    <ul class="rows">
+      {roles.map((r) => (
+        <li><div class="row">
+          <div><h3>{r.role}</h3><span>{r.where}</span></div>
+          <p>{r.text}</p>
+        </div></li>
+      ))}
+    </ul>
+  </section>
+  <section class="blush pad">
+    <h2 class="head" style="margin-bottom:2rem">Competitions</h2>
+    <ul class="rows">
+      {events.map((e) => <li><div class="row"><h3>{e.name}</h3><p>{e.text}</p></div></li>)}
+    </ul>
+  </section>
+  <Talk />
+</Base>

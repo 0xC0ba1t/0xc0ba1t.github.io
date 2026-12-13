@@ -1,0 +1,22 @@
+---
+import Pill from "./Pill.astro";
+import Name from "./Name.astro";
+import Diagram from "./Diagram.astro";
+import { projects } from "../data/projects";
+const big = projects.filter((p) => p.big);
+---
+<div class="stackwrap">
+  {big.map((p) => (
+    <article class:list={["panel", p.field]}>
+      <Name as="h3" name={p.name} />
+      <div class="cols">
+        <div>
+          <p class="serif">{p.line}</p>
+          <p style="margin-top:1rem;font-weight:600">{p.stack.join(", ")}</p>
+          <div class="acts"><Pill href={`/work/${p.slug}/`}>More on {p.name}</Pill></div>
+        </div>
+        <Diagram slug={p.slug} />
+      </div>
+    </article>
+  ))}
+</div>

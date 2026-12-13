@@ -1,0 +1,95 @@
+---
+import "@fontsource/archivo-black/latin-400.css";
+import "@fontsource/bodoni-moda/latin-400-italic.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
+import "@fontsource/doto/latin-900.css";
+import "../styles/global.css";
+import Pill from "../components/Pill.astro";
+import Wordmark from "../components/Wordmark.astro";
+import { site, nav } from "../data/site";
+
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
+const full = title ? `${title} · c0ba1t` : "Aditya Patil · c0ba1t";
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const here = (href: string) => (path.startsWith(href) ? "page" : undefined);
+---
+<!doctype html>
+<html lang="en-GB" data-tier="2">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#1c1f33" />
+    <meta name="color-scheme" content="dark" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <!-- performance tier, set before first paint: 0 still, 1 light, 2 full -->
+    <script is:inline>
+      (function () {
+        var n = navigator, c = n.connection || {}, m = n.deviceMemory || 8, h = n.hardwareConcurrency || 4, t = 2;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || c.saveData) t = 0;
+        else if (m <= 4 || h <= 4 || /(^|-)2g$/.test(c.effectiveType || "")) t = 1;
+        document.documentElement.dataset.tier = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/">c0ba1t</a>
+      <nav class="links" aria-label="Main">
+        {nav.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+      </nav>
+      <Pill href={`mailto:${site.email}`}>Say hello</Pill>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main">
+          {nav.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+        </nav>
+      </details>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="foot night">
+      <nav aria-label="Elsewhere">
+        <a href={`mailto:${site.email}`}>Email</a>
+        <a href={site.github} rel="me">GitHub</a>
+        <a href={site.linkedin} rel="me">LinkedIn</a>
+        <a href={site.notes}>My study notes</a>
+        <a href={site.repo}>This site's code</a>
+      </nav>
+      <div class="perched">
+        <Wordmark />
+        <img class="perch" src="/images/crow-stage.png" alt="" width="37" height="46" />
+      </div>
+    </footer>
+
+    <button class="totop away" type="button" aria-label="Back to the top">
+      <img src="/images/crow-stage.png" alt="" width="37" height="46" />
+    </button>
+
+    <script>
+      const top = document.querySelector<HTMLButtonElement>(".totop")!;
+      const header = document.querySelector(".top")!;
+      // the crow shows up once the first screen is behind you
+      const mark = document.createElement("div");
+      mark.style.cssText = "position:absolute;top:0;left:0;width:1px;height:90vh;pointer-events:none";
+      document.body.prepend(mark);
+      new IntersectionObserver(([e]) => top.classList.toggle("away", !!e?.isIntersecting)).observe(mark);
+      top.addEventListener("click", () => {
+        const still = document.documentElement.dataset.tier === "0";
+        header.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+      });
+      const menu = document.querySelector<HTMLDetailsElement>(".menu")!;
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") menu.open = false; });
+      document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });
+    </script>
+  </body>
+</html>

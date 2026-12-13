@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import Stage from "../components/Stage.astro";
+import Pill from "../components/Pill.astro";
+---
+<Base title="Not found">
+  <Stage word="404">
+    <div class="hero-foot">
+      <h1 class="head">There's nothing here.</h1>
+      <div><div class="acts"><Pill href="/">Back home</Pill></div></div>
+    </div>
+    <div class="rule"><span>This page doesn't exist, or I moved it.</span></div>
+  </Stage>
+</Base>

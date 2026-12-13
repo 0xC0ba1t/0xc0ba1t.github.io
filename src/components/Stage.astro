@@ -1,0 +1,22 @@
+---
+import Wordmark from "./Wordmark.astro";
+interface Props { word?: "C0BA1T" | "HELLO" | "404" }
+const { word = "C0BA1T" } = Astro.props;
+---
+<section class="hero blue">
+  <canvas aria-hidden="true"></canvas>
+  <p class="hint" style="max-width:none">
+    <span class="fine">Move your mouse. The crow follows.</span>
+    <span class="touch">Tap around. The crow follows.</span>
+  </p>
+  <div class="wordwrap"><Wordmark text={word} /></div>
+  <div class="bird" aria-hidden="true"><img src="/images/crow-stage.png" alt="" width="37" height="46" fetchpriority="high" /></div>
+  <slot />
+</section>
+<script>
+  import { startStage } from "../scripts/stage";
+  document.querySelectorAll<HTMLElement>(".hero").forEach((el) => {
+    // wait for the display face so the perch is measured right
+    void document.fonts.ready.then(() => startStage(el));
+  });
+</script>

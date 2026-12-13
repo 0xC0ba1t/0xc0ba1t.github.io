@@ -1,0 +1,100 @@
+---
+import { createHash } from "node:crypto";
+import Arrow from "./Arrow.astro";
+interface Props { slug: string }
+const { slug } = Astro.props;
+
+// A crow buried in noise, in four steps. Built at compile time.
+const bird = ["......####..", ".....##.###.", ".....#####..", "....####....", "...#####....", "..######....", ".######.....", "###..#......", "#....##....."];
+let seed = 7;
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const frames = [0.95, 0.6, 0.3, 0].map((noise) => {
+  const cells: [number, number][] = [];
+  for (let y = 0; y < 12; y++)
+    for (let x = 0; x < 12; x++) {
+      const real = bird[y - 1]?.[x] === "#";
+      const on = rand() < noise ? rand() < 0.45 : real;
+      if (on) cells.push([x, y]);
+    }
+  return cells;
+});
+// three posts, each hashing the one before (same scheme as the tamper demo)
+let prev = "start";
+const chain = ["First post", "Second post", "Third post"].map((text) => {
+  const before = prev;
+  prev = createHash("sha256").update(before + "|" + text).digest("hex").slice(0, 6);
+  return { text, before, own: prev };
+});
+const flows: Record<string, string[]> = {
+  "simple-vm": ["code", "virtual machine", "result"],
+  "pastpapers-browser": ["subject", "year", "paper"],
+  "book-project-cs": ["TypeScript frontend", "Python backend"],
+};
+const flow = flows[slug];
+let dotsPath = "";
+for (let y = 2; y < 50; y += 5) for (let x = 2; x < 80; x += 5) dotsPath += `M${x} ${y}h1v1h-1z`;
+---
+{slug === "zero" && (
+  <figure class="dia">
+    <div class="layers">
+      <span><b class="dots">DOOM</b></span>
+      <span><b>Desktop and windows</b></span>
+      <span><b>My scripting language</b></span>
+      <span><b>Files</b><b>Networking</b></span>
+      <span><b>Multitasking</b></span>
+      <span><b>Kernel, in Rust</b></span>
+    </div>
+    <figcaption>What's inside zero, roughly, from the top down.</figcaption>
+  </figure>
+)}
+{slug === "sigil" && (
+  <figure class="dia">
+    <div class="links-row">
+      {chain.map((c) => (
+        <span><b>{c.text}</b><small>after <span class="dots">{c.before}</span></small><small>is <span class="dots">{c.own}</span></small></span>
+      ))}
+    </div>
+    <figcaption>Each post carries the hash of the one before, so an old edit breaks every post after it.</figcaption>
+  </figure>
+)}
+{slug === "snapdragonllm" && (
+  <figure class="dia">
+    <div class="flow"><span>text</span><Arrow /><span>tokenizer</span><Arrow /><span>model</span></div>
+    <div class="bars">
+      <div><i style="width:4.7%"></i><span class="dots">25M</span>trained and tested</div>
+      <div><i style="width:100%;opacity:.35"></i><span class="dots">528M</span>largest config</div>
+    </div>
+    <figcaption>Parameter counts, drawn to scale.</figcaption>
+  </figure>
+)}
+{slug === "prettyprint" && (
+  <figure class="dia">
+    <div class="flow"><span>words</span><Arrow /><span>text encoder</span><Arrow /><span>UNet</span><Arrow /><span>autoencoder</span></div>
+    <div class="noise">
+      {frames.map((f) => (
+        <svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+          {f.map(([x, y]) => <rect x={x} y={y} width="1" height="1" />)}
+        </svg>
+      ))}
+    </div>
+    <figcaption>A drawing of how noise turns into a picture. Not real model output.</figcaption>
+  </figure>
+)}
+{slug === "loom" && (
+  <figure class="dia">
+    <svg class="board" viewBox="0 0 80 50" shape-rendering="crispEdges" role="img" aria-label="A pixel drawing of a board with a pinned photo, a note, a swatch card and a sketch">
+      <rect width="80" height="50" fill="#f3ebd3" />
+      <path fill="#a9b9d6" d={dotsPath} />
+      <g transform="translate(5 6)"><rect width="26" height="22" fill="#101223" /><rect x="2" y="2" width="22" height="15" fill="#2e4a8c" /><rect x="16" y="4" width="4" height="4" fill="#f2b544" /><path fill="#f3ebd3" d="M2 17v-3h3v-2h3v-2h3v2h2v2h3v-1h3v-2h2v2h3v4z" /><rect x="11" y="-1" width="3" height="3" fill="#f2b544" /></g>
+      <g transform="translate(36 4)"><rect width="18" height="17" fill="#f2b544" /><path fill="#101223" d="M3 4h12v1H3zM3 7h10v1H3zM3 10h11v1H3zM3 13h6v1H3z" /><rect x="7" y="-1" width="3" height="3" fill="#2e4a8c" /></g>
+      <g transform="translate(58 10)"><rect width="17" height="24" fill="#101223" /><rect x="2" y="2" width="13" height="5" fill="#2e4a8c" /><rect x="2" y="8" width="13" height="5" fill="#a9b9d6" /><rect x="2" y="14" width="13" height="4" fill="#edae8f" /><rect x="7" y="-1" width="3" height="3" fill="#edae8f" /></g>
+      <g transform="translate(24 30)"><rect width="30" height="16" fill="#edae8f" /><path fill="#101223" d="M8 3h4v2h2v2h-2v1h-2v2h5v1h-1v2h2v1h-4v-2h-2v-1H8v1H5v-1h2V9h1V8h1V5H8zM19 5h7v1h-7zM19 8h7v1h-7zM19 11h4v1h-4z" /><rect x="14" y="-1" width="3" height="3" fill="#101223" /></g>
+    </svg>
+    <figcaption>A drawing of a Loom board: pictures and notes pinned wherever you like.</figcaption>
+  </figure>
+)}
+{flow && (
+  <figure class="dia">
+    <div class="flow">{flow.map((s, i) => (<>{i > 0 && <Arrow />}<span>{s}</span></>))}</div>
+  </figure>
+)}

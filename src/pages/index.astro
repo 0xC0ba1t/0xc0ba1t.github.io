@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import Stage from "../components/Stage.astro";
+import Marquee from "../components/Marquee.astro";
+import LogDemo from "../components/LogDemo.astro";
+import Panels from "../components/Panels.astro";
+import Talk from "../components/Talk.astro";
+import Pill from "../components/Pill.astro";
+import Arrow from "../components/Arrow.astro";
+---
+<Base>
+  <Stage>
+    <div class="hero-foot">
+      <h1 class="head">I build things to see <em>how they work.</em></h1>
+      <div>
+        <p class="lede">
+          I'm Aditya Patil, a sixth-form student in Ghana. So far that's meant an operating system,
+          a couple of AI models and some apps.
+        </p>
+        <div class="acts">
+          <Pill href="/work/">See the work</Pill>
+          <a class="pill ghost" href="/about/">About me<i><Arrow /></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="rule">
+      <span></span>
+      <a href="#log">Scroll down <Arrow /></a>
+    </div>
+  </Stage>
+
+  <Marquee />
+
+  <section class="blush pad split" id="log">
+    <div>
+      <h2 class="head">Try changing <em>the past.</em></h2>
+      <p class="lede" style="margin-top:1.4rem">
+        One of my projects, Sigil, is a place to publish where you can't quietly edit old posts.
+        Here's the idea with everything stripped out except the hashing.
+      </p>
+      <p style="margin-top:1rem">Change any post and watch what happens to the rest. It all runs in your browser.</p>
+      <div class="acts"><a class="textlink" href="/work/sigil/">How Sigil works <Arrow /></a></div>
+    </div>
+    <div><LogDemo /></div>
+  </section>
+
+  <section class="blue">
+    <div class="pad" style="padding-bottom:clamp(2rem,4vw,3rem)">
+      <h2 class="head">Stuff I've made</h2>
+    </div>
+    <Panels />
+    <div class="blush" style="padding:2.5rem var(--gutter)">
+      <Pill href="/work/">All nine projects</Pill>
+    </div>
+  </section>
+
+  <section class="night pad split">
+    <h2 class="head">Outside code</h2>
+    <div>
+      <p class="lede">
+        I run the robotics team at school, I'm Head of IT at a small foundation, and I've done a few
+        IT internships. I also have a black belt in Taekwondo.
+      </p>
+      <div class="acts"><Pill href="/experience/">What I've done</Pill></div>
+    </div>
+  </section>
+
+  <Talk />
+</Base>

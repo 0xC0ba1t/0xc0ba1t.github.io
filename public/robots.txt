@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://c0ba1t.is-a.dev/sitemap.xml

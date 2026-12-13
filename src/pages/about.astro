@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import Talk from "../components/Talk.astro";
+import { skills, spoken, awards, certs } from "../data/cv";
+---
+<Base title="About" description="About Aditya Patil: school, what I work with, awards and certificates.">
+  <header class="page-head">
+    <h1 class="giant"><span class="perched">Hi, I'm Aditya<img class="perch" src="/images/crow-stage.png" alt="" width="37" height="46" /></span></h1>
+    <p class="serif">Online I'm c0ba1t.</p>
+  </header>
+  <section class="cream pad split">
+    <h2 class="head">School</h2>
+    <div>
+      <p class="lede">
+        I'm at The Roman Ridge School in Ghana, doing A Levels in Maths, Physics and Computer
+        Science, plus AS Chemistry. I finish in 2028.
+      </p>
+      <p class="lede" style="margin-top:1rem">
+        I got into computers by poking at them until they broke and then wanting to know why.
+        Now I mostly write small versions of big things: an OS, a VM, a language model, an image
+        model. It's the quickest way I know to understand them.
+      </p>
+      <p style="margin-top:1rem">
+        I'd like to get into ML and systems work. If you have an internship or an open-source
+        project that needs hands, I'm interested. My notes from school are
+        <a href="https://studies.c0ba1t.is-a.dev/">public too</a>.
+      </p>
+    </div>
+  </section>
+  <section class="sea pad">
+    <h2 class="head" style="margin-bottom:2.5rem">What I use</h2>
+    <ul class="chips huge">{skills.map((s) => <li>{s}</li>)}</ul>
+    <p class="lede" style="margin-top:2.5rem">I speak {spoken.slice(0, -1).join(", ")} and {spoken.at(-1)}.</p>
+  </section>
+  <section class="lamp pad split">
+    <h2 class="head">Awards</h2>
+    <ul class="rows">{awards.map((a) => <li><div class="row" style="grid-template-columns:1fr;font-weight:600">{a}</div></li>)}</ul>
+  </section>
+  <section class="night pad split">
+    <h2 class="head">Courses</h2>
+    <ul class="rows">
+      {certs.map(([from, what]) => <li><div class="row"><h3>{from}</h3><span>{what}</span></div></li>)}
+    </ul>
+  </section>
+  <Talk />
+</Base>

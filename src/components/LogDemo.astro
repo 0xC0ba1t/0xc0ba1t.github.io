@@ -1,0 +1,75 @@
+<ol class="chain" id="chain" aria-label="A toy append-only log"></ol>
+<p class="status" id="chain-status" role="status">Loading the log…</p>
+<div class="acts" style="margin-top:.5rem">
+  <button type="button" class="pill" id="chain-add">Add a post<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></button>
+  <button type="button" class="textlink plain" id="chain-reset">Start over</button>
+</div>
+<script>
+  interface Entry { text: string; signed: string }
+  const list = document.getElementById("chain");
+  const status = document.getElementById("chain-status");
+  const add = document.getElementById("chain-add") as HTMLButtonElement | null;
+  if (list && status && add && crypto.subtle) {
+    const START = ["First post", "Meeting is on Friday", "Nothing else to report"];
+    let entries: Entry[] = [];
+    const hash = async (s: string) => {
+      const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+      return Array.from(new Uint8Array(d).slice(0, 5), (b) => b.toString(16).padStart(2, "0")).join("");
+    };
+    const append = async (text: string) => {
+      const prev = entries.at(-1)?.signed ?? "start";
+      entries.push({ text, signed: await hash(prev + "|" + text) });
+    };
+    let run = 0;
+    const check = async () => {
+      const mine = ++run;
+      const hashes: string[] = [];
+      let prev = "start";
+      for (const e of entries) { prev = await hash(prev + "|" + e.text); hashes.push(prev); }
+      if (mine !== run) return; // a newer keystroke already started
+      const broken = entries.findIndex((e, i) => hashes[i] !== e.signed);
+      entries.forEach((e, i) => {
+        const li = list.children[i] as HTMLElement | undefined;
+        if (!li) return;
+        li.classList.toggle("bad", broken >= 0 && i >= broken);
+        li.querySelector(".h")!.textContent = hashes[i]!;
+        li.querySelector(".state")!.textContent =
+          broken < 0 || i < broken ? "checks out" : i === broken ? `was ${e.signed} when posted` : "built on a changed post";
+      });
+      status.textContent =
+        broken < 0
+          ? "Everything checks out. Try editing the first post."
+          : `Post ${broken + 1} was changed after posting, so it and everything after it fails.`;
+    };
+    const draw = () => {
+      list.replaceChildren(
+        ...entries.map((e, i) => {
+          const li = document.createElement("li");
+          li.innerHTML = '<input autocomplete="off" enterkeyhint="done" maxlength="60"><div class="meta"><span class="h dots"></span><span class="state"></span></div>';
+          const input = li.querySelector("input")!;
+          input.value = e.text;
+          input.setAttribute("aria-label", `Post ${i + 1}`);
+          input.addEventListener("input", () => { e.text = input.value; void check(); });
+          return li;
+        }),
+      );
+      void check();
+    };
+    const reset = async () => {
+      entries = [];
+      for (const t of START) await append(t);
+      add.hidden = false;
+      draw();
+    };
+    add.addEventListener("click", async () => {
+      if (entries.length >= 6) return;
+      await append(`Post number ${entries.length + 1}`);
+      draw();
+      add.hidden = entries.length >= 6;
+    });
+    document.getElementById("chain-reset")!.addEventListener("click", () => void reset());
+    void reset();
+  } else if (status) {
+    status.textContent = "This demo needs an https connection to run.";
+  }
+</script>

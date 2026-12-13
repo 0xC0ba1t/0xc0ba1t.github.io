@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T18:29:11.878Z",
+  "title": "Design System: c0ba1t",
+  "extensions": {
+    "colorMeta": {
+      "windsor-blue": {
+        "role": "primary",
+        "displayName": "Windsor Blue",
+        "canonical": "#1c1f33",
+        "tonalRamp": [
+          "oklch(15% 0.015 277)",
+          "oklch(25% 0.027 277)",
+          "oklch(35% 0.038 277)",
+          "oklch(47% 0.038 277)",
+          "oklch(59% 0.038 277)",
+          "oklch(71% 0.038 277)",
+          "oklch(83% 0.027 277)",
+          "oklch(95% 0.015 277)"
+        ]
+      },
+      "abbey-white": {
+        "role": "primary",
+        "displayName": "Abbey White",
+        "canonical": "#f3ebd3",
+        "tonalRamp": [
+          "oklch(15% 0.013 92)",
+          "oklch(25% 0.023 92)",
+          "oklch(35% 0.033 92)",
+          "oklch(47% 0.033 92)",
+          "oklch(59% 0.033 92)",
+          "oklch(71% 0.033 92)",
+          "oklch(83% 0.023 92)",
+          "oklch(95% 0.013 92)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#101223",
+        "tonalRamp": [
+          "oklch(15% 0.014 277)",
+          "oklch(25% 0.024 277)",
+          "oklch(35% 0.035 277)",
+          "oklch(47% 0.035 277)",
+          "oklch(59% 0.035 277)",
+          "oklch(71% 0.035 277)",
+          "oklch(83% 0.024 277)",
+          "oklch(95% 0.014 277)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#2a2f49",
+        "tonalRamp": [
+          "oklch(15% 0.019 275)",
+          "oklch(25% 0.033 275)",
+          "oklch(35% 0.047 275)",
+          "oklch(47% 0.047 275)",
+          "oklch(59% 0.047 275)",
+          "oklch(71% 0.047 275)",
+          "oklch(83% 0.033 275)",
+          "oklch(95% 0.019 275)"
+        ]
+      },
+      "sea": {
+        "role": "secondary",
+        "displayName": "Sea",
+        "canonical": "#2e4a8c",
+        "tonalRamp": [
+          "oklch(15% 0.046 265)",
+          "oklch(25% 0.080 265)",
+          "oklch(35% 0.115 265)",
+          "oklch(47% 0.115 265)",
+          "oklch(59% 0.115 265)",
+          "oklch(71% 0.115 265)",
+          "oklch(83% 0.080 265)",
+          "oklch(95% 0.046 265)"
+        ]
+      },
+      "powder": {
+        "role": "neutral",
+        "displayName": "Powder",
+        "canonical": "#a9b9d6",
+        "tonalRamp": [
+          "oklch(15% 0.018 262)",
+          "oklch(25% 0.032 262)",
+          "oklch(35% 0.045 262)",
+          "oklch(47% 0.045 262)",
+          "oklch(59% 0.045 262)",
+          "oklch(71% 0.045 262)",
+          "oklch(83% 0.032 262)",
+          "oklch(95% 0.018 262)"
+        ]
+      },
+      "lamp": {
+        "role": "secondary",
+        "displayName": "Lamp",
+        "canonical": "#f2b544",
+        "tonalRamp": [
+          "oklch(15% 0.057 79)",
+          "oklch(25% 0.100 79)",
+          "oklch(35% 0.144 79)",
+          "oklch(47% 0.144 79)",
+          "oklch(59% 0.144 79)",
+          "oklch(71% 0.144 79)",
+          "oklch(83% 0.100 79)",
+          "oklch(95% 0.057 79)"
+        ]
+      },
+      "blush": {
+        "role": "secondary",
+        "displayName": "Blush",
+        "canonical": "#edae8f",
+        "tonalRamp": [
+          "oklch(15% 0.034 47)",
+          "oklch(25% 0.060 47)",
+          "oklch(35% 0.086 47)",
+          "oklch(47% 0.086 47)",
+          "oklch(59% 0.086 47)",
+          "oklch(71% 0.086 47)",
+          "oklch(83% 0.060 47)",
+          "oklch(95% 0.034 47)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles, project names, wordmark."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "accent": {
+        "displayName": "Serif Accent",
+        "purpose": "Italic answer line under a title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Row headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Opening paragraph."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, 54ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills, nav, chips."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Dates, hashes, counts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-lip",
+        "value": "0 -1.5rem 3rem -2rem #0009",
+        "purpose": "Top edge of a stacked project panel."
+      },
+      {
+        "name": "floating-control",
+        "value": "0 0.8rem 1.6rem -0.6rem #000a",
+        "purpose": "Back-to-top button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrow turn, row slide, back-to-top."
+      },
+      {
+        "name": "marquee",
+        "value": "38s linear infinite",
+        "purpose": "Band of topics; sped up by scrolling on full tier."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "name-break",
+        "value": "40rem"
+      },
+      {
+        "name": "nav",
+        "value": "56rem"
+      },
+      {
+        "name": "hero-foot",
+        "value": "60rem"
+      },
+      {
+        "name": "split",
+        "value": "62rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "button-pill",
+      "description": "Main action on dark fields.",
+      "html": "<div class=\"ds-f1\"><a class=\"ds-pill\" href=\"#\">See the work<i><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" aria-hidden=\"true\"><path d=\"M3.5 12.5 12.5 3.5M5 3.5h7.5V11\"/></svg></i></a></div>",
+      "css": ".ds-f1 { background: var(--blue, #1c1f33); color: var(--cream, #f3ebd3); padding: 1rem; } .ds-pill { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.4rem; min-height: 3.4rem; padding: 0.35rem 0.4rem 0.35rem 1.6rem; border: 0; border-radius: 99px; background: var(--cream, #f3ebd3); color: var(--night, #101223); font: 600 1rem/1 'Hanken Grotesk Variable', system-ui, sans-serif; text-decoration: none; cursor: pointer; } .ds-pill i { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--night, #101223); color: var(--cream, #f3ebd3); } .ds-pill i svg { width: 1.1rem; height: 1.1rem; transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pill:hover i svg { transform: rotate(45deg); } .ds-pill:active { transform: scale(0.97); } .ds-pill:focus-visible { outline: 3px solid var(--lamp, #f2b544); outline-offset: 3px; }"
+    },
+    {
+      "name": "Pill on Light",
+      "kind": "button",
+      "refersTo": "button-pill-on-light",
+      "description": "Inverted pill on Abbey White, Lamp and Blush.",
+      "html": "<div class=\"ds-f2\"><a class=\"ds-pill-inv\" href=\"#\">Email me<i><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" aria-hidden=\"true\"><path d=\"M3.5 12.5 12.5 3.5M5 3.5h7.5V11\"/></svg></i></a></div>",
+      "css": ".ds-f2 { background: var(--cream, #f3ebd3); padding: 1rem; } .ds-pill-inv { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.4rem; min-height: 3.4rem; padding: 0.35rem 0.4rem 0.35rem 1.6rem; border: 0; border-radius: 99px; background: var(--night, #101223); color: var(--cream, #f3ebd3); font: 600 1rem/1 'Hanken Grotesk Variable', system-ui, sans-serif; text-decoration: none; cursor: pointer; } .ds-pill-inv i { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--cream, #f3ebd3); color: var(--night, #101223); } .ds-pill-inv i svg { width: 1.1rem; height: 1.1rem; transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pill-inv:hover i svg { transform: rotate(45deg); } .ds-pill-inv:active { transform: scale(0.97); } .ds-pill-inv:focus-visible { outline: 3px solid var(--lamp, #f2b544); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Pill",
+      "kind": "button",
+      "refersTo": "button-pill-ghost",
+      "description": "Second action beside a primary pill.",
+      "html": "<div class=\"ds-f3\"><a class=\"ds-pill-ghost\" href=\"#\">About me<i><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" aria-hidden=\"true\"><path d=\"M3.5 12.5 12.5 3.5M5 3.5h7.5V11\"/></svg></i></a></div>",
+      "css": ".ds-f3 { background: var(--blue, #1c1f33); color: var(--cream, #f3ebd3); padding: 1rem; } .ds-pill-ghost { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.4rem; min-height: 3.4rem; padding: 0.35rem 0.4rem 0.35rem 1.6rem; border: 0; border-radius: 99px; background: transparent; color: inherit; font: 600 1rem/1 'Hanken Grotesk Variable', system-ui, sans-serif; text-decoration: none; cursor: pointer; box-shadow: inset 0 0 0 2px currentColor; } .ds-pill-ghost i { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--cream, #f3ebd3); color: var(--night, #101223); } .ds-pill-ghost i svg { width: 1.1rem; height: 1.1rem; transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pill-ghost:hover i svg { transform: rotate(45deg); } .ds-pill-ghost:active { transform: scale(0.97); } .ds-pill-ghost:focus-visible { outline: 3px solid var(--lamp, #f2b544); outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "description": "Header links with a square marker on the current page.",
+      "html": "<div class=\"ds-f4\"><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">About</a></nav></div>",
+      "css": ".ds-f4 { background: var(--blue, #1c1f33); color: var(--cream, #f3ebd3); padding: 1rem; } .ds-nav { display: flex; gap: 2.2rem; font: 600 1rem 'Hanken Grotesk Variable', system-ui, sans-serif; } .ds-nav a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; color: inherit; text-decoration: none; } .ds-nav a[aria-current=\"page\"]::before { content: \"\"; width: 0.55rem; height: 0.55rem; background: currentColor; } .ds-nav a:focus-visible { outline: 3px solid var(--lamp, #f2b544); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Stack and skill tags; not selectable.",
+      "html": "<div class=\"ds-f5\"><span class=\"ds-chip\">Rust</span></div>",
+      "css": ".ds-f5 { background: var(--blue, #1c1f33); color: var(--cream, #f3ebd3); padding: 1rem; } .ds-chip { display: inline-block; border: 2px solid currentColor; border-radius: 99px; padding: 0.35rem 1.1rem; font: 600 1rem 'Hanken Grotesk Variable', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Underline Input",
+      "kind": "input",
+      "description": "Editable log post.",
+      "html": "<div class=\"ds-f6\"><input class=\"ds-input\" value=\"First post\" aria-label=\"Post\"></div>",
+      "css": ".ds-f6 { background: var(--blush, #edae8f); color: var(--night, #101223); padding: 1rem; } .ds-input { width: 100%; min-height: 2.75rem; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 0; background: none; color: inherit; font: 600 1.15rem 'Hanken Grotesk Variable', system-ui, sans-serif; } .ds-input:focus-visible { outline: 3px solid var(--night, #101223); outline-offset: 3px; }"
+    },
+    {
+      "name": "Log Entry",
+      "kind": "card",
+      "refersTo": "log-entry",
+      "description": "Chained block; the broken state turns Night with Blush text.",
+      "html": "<div class=\"ds-f7\"><ol class=\"ds-chain\"><li>First post</li><li class=\"ds-bad\">Meeting is on Friday</li></ol></div>",
+      "css": ".ds-f7 { background: var(--blush, #edae8f); color: var(--night, #101223); padding: 1rem; } .ds-chain { list-style: none; margin: 0; padding: 0; font: 600 1.15rem 'Hanken Grotesk Variable', system-ui, sans-serif; } .ds-chain li { position: relative; padding: 1rem 1.1rem; border: 2px solid currentColor; border-radius: 1.2rem; } .ds-chain li + li { margin-top: 1.6rem; } .ds-chain li + li::before { content: \"\"; position: absolute; left: 2rem; bottom: 100%; width: 2px; height: calc(1.6rem + 2px); background: currentColor; } .ds-chain .ds-bad { background: var(--night, #101223); color: var(--blush, #edae8f); border-color: var(--night, #101223); }"
+    },
+    {
+      "name": "Work Row",
+      "kind": "custom",
+      "description": "Field-coloured index row; the name slides on hover.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span>Zero</span><p><strong>Operating system.</strong> My own OS, written in Rust.</p></a>",
+      "css": ".ds-row { display: grid; gap: 0.3rem; padding: 1.4rem 1rem; background: var(--cream, #f3ebd3); color: var(--blue, #1c1f33); border-top: 2px solid color-mix(in srgb, currentColor 35%, transparent); text-decoration: none; font-family: 'Hanken Grotesk Variable', system-ui, sans-serif; } .ds-row span { font: 400 2.6rem/1 'Archivo Black', 'Arial Black', sans-serif; text-transform: uppercase; letter-spacing: -0.03em; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-row p { margin: 0; } .ds-row:hover span { transform: translateX(1rem); } .ds-row:focus-visible { outline: 3px solid var(--lamp, #f2b544); outline-offset: 3px; }"
+    },
+    {
+      "name": "Sans and Italic Heading",
+      "kind": "custom",
+      "description": "Headline answered by a Bodoni italic line.",
+      "html": "<div class=\"ds-f9\"><h2 class=\"ds-head\">I build things to see <em>how they work.</em></h2></div>",
+      "css": ".ds-f9 { background: var(--blue, #1c1f33); color: var(--cream, #f3ebd3); padding: 1rem; } .ds-head { margin: 0; font: 600 2.6rem/1 'Hanken Grotesk Variable', system-ui, sans-serif; letter-spacing: -0.035em; } .ds-head em { display: block; font: italic 400 1.14em/1.02 'Bodoni Moda', Didot, Georgia, serif; letter-spacing: -0.03em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Crow Over the Wordmark",
+    "overview": "The site is a stack of flat colour fields that run edge to edge. Each one is a single solid colour with its own text colour, and moving from one field to the next is how the page is divided. Type does the large work: an Archivo Black giant as wide as the screen, a Hanken Grotesk sans line, and a Bodoni Moda italic that answers it.\n\nThe play comes from square pixels. The flat pixel crow (`public/images/crow.png`, original art, never redrawn) flies over the hero and leaves lamp-coloured pixel paint, perches on headings, the footer wordmark and the back-to-top button, and the drawings inside project pages are built from the same hard-edged squares. Against that, controls are fully round.\n\nWork is shown with its insides visible: layer stacks, flows, bars drawn to scale, a log you can break, a Game of Life you can draw on. Effects adapt to the device and drop out when it cannot run them; the page still reads complete.",
+    "keyCharacteristics": [
+      "Full-bleed solid fields, no gradients for decoration",
+      "Screen-wide uppercase wordmarks and names",
+      "Sans line plus italic serif answer",
+      "Dot-matrix numerals for counts, dates and hashes",
+      "Round pills with a round arrow, square pixels everywhere playful"
+    ],
+    "rules": [
+      {
+        "name": "The Field Pair Rule",
+        "body": "A field sets background and text together: Blue, Night and Sea take Abbey White; Abbey White takes Windsor Blue; Lamp and Blush take Night. Components inside inherit `currentColor` and do not pick their own text colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Invert Rule",
+        "body": "On light fields (Abbey White, Lamp, Blush) the pill turns Night with an Abbey White arrow disc.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sans Then Italic Rule",
+        "body": "The italic serif only answers a sans or display line. It never sets body copy, labels or controls.",
+        "section": "typography"
+      },
+      {
+        "name": "The Dots Count Rule",
+        "body": "Doto is for values that are counted or computed, plus the DOOM label. Never for prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Field Rule",
+        "body": "Sections, rows, chips and diagrams carry no shadow. Separate them with colour or a `currentColor` line.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build a new section as one full-bleed field with its paired text colour.",
+      "**Do** let rules, outlines and diagrams use `currentColor` so they survive any field.",
+      "**Do** use the original crow art, pixelated, and draw new illustrations from square pixels.",
+      "**Do** check every effect on the still and light tiers; content must read complete without it.",
+      "**Do** write in plain first person."
+    ],
+    "donts": [
+      "**Don't** redraw, smooth or recolour the crow.",
+      "**Don't** replace the full-bleed fields with a centred intro and a card grid.",
+      "**Don't** add shadows to flat fields, rows or chips.",
+      "**Don't** set prose or controls in Doto or Bodoni italic.",
+      "**Don't** invent testimonials, clients, usage numbers or any fact outside the CV and repositories."
+    ]
+  }
+}

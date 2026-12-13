@@ -1,0 +1,9 @@
+---
+import type { HTMLTag } from "astro/types";
+interface Props { name: string; as?: HTMLTag; max?: string; perch?: boolean }
+const { name, as: Tag = "span", max = "11rem", perch = false } = Astro.props;
+const breaks: Record<string, string[]> = { SnapdragonLLM: ["Snapdragon", "LLM"], prettyprint: ["pretty", "print"] };
+const parts = breaks[name] ?? [name];
+const longest = Math.max(...parts.map((p) => p.length));
+---
+<Tag class="giant fit" style={`--n:${name.length};--m:${longest};--max:${max}`}><span class:list={{ perched: perch }}>{parts.map((p, i) => (<>{i > 0 && <br class="nb" />}{p}</>))}{perch && <img class="perch" src="/images/crow-stage.png" alt="" width="37" height="46" />}</span></Tag>
